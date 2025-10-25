@@ -93,8 +93,16 @@ export default {
           "100%": { opacity: "1", transform: "scale(1)" }
         },
         "pulse-glow": {
-          "0%, 100%": { boxShadow: "0 0 20px hsl(191 100% 50% / 0.5)" },
-          "50%": { boxShadow: "0 0 40px hsl(191 100% 50% / 0.8)" }
+          "0%, 100%": { boxShadow: "0 0 20px rgba(0, 255, 178, 0.5)" },
+          "50%": { boxShadow: "0 0 40px rgba(0, 255, 178, 0.8)" }
+        },
+        "network-pulse": {
+          "0%, 100%": { opacity: "0.3", transform: "scale(1)" },
+          "50%": { opacity: "1", transform: "scale(1.1)" }
+        },
+        "dag-flow": {
+          "0%": { transform: "translateX(-100%)" },
+          "100%": { transform: "translateX(100%)" }
         },
         "float": {
           "0%, 100%": { transform: "translateY(0px)" },
@@ -117,6 +125,8 @@ export default {
         "slide-in-right": "slide-in-right 0.6s ease-out",
         "scale-in": "scale-in 0.5s ease-out",
         "pulse-glow": "pulse-glow 2s ease-in-out infinite",
+        "network-pulse": "network-pulse 2s ease-in-out infinite",
+        "dag-flow": "dag-flow 3s ease-in-out infinite",
         "float": "float 6s ease-in-out infinite",
         "rotate-slow": "rotate-slow 20s linear infinite",
         "gradient-shift": "gradient-shift 3s ease infinite"

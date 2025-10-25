@@ -1,134 +1,115 @@
-import { Rocket, Zap, TrendingUp, Network, Globe, Star, CheckCircle2, Clock, Circle } from "lucide-react";
+import { Rocket, Network, Zap, CheckCircle2, Clock, Circle, Layers, Server, Globe } from "lucide-react";
 
 const Roadmap = () => {
   const phases = [
     {
-      quarter: "Q1 2025",
+      phase: "1️⃣",
       title: "Foundation",
-      icon: Rocket,
-      status: "completed",
-      milestones: [
-        { text: "Project conceptualization", done: true },
-        { text: "Team formation", done: true },
-        { text: "Whitepaper v1.0", done: true },
-        { text: "Smart contract development", done: true },
-        { text: "Website launch", done: true },
-        { text: "Social media channels", done: true },
-      ],
-    },
-    {
-      quarter: "Q2 2025",
-      title: "Launch",
-      icon: Zap,
+      timeline: "2025–2026",
+      icon: Layers,
       status: "in-progress",
+      badge: "Foundation",
+      goal: "Establish brand and technical foundation",
       milestones: [
-        { text: "Smart contract audit", done: false },
-        { text: "Presale launch", done: false },
-        { text: "Community building campaigns", done: false },
-        { text: "Partnership announcements", done: false },
-        { text: "Testnet deployment", done: true },
-        { text: "Marketing blitz", done: false },
+        { text: "Branding & Visual Identity", done: true },
+        { text: "Website Launch", done: true },
+        { text: "MVP Development", done: false, inProgress: true },
+        { text: "Community Building", done: false, inProgress: true },
+        { text: "Whitepaper v1.0", done: false },
+        { text: "Initial Network Testing", done: false },
       ],
     },
     {
-      quarter: "Q3 2025",
-      title: "Growth",
-      icon: TrendingUp,
+      phase: "2️⃣",
+      title: "Compute Layer",
+      timeline: "2026–2027",
+      icon: Server,
       status: "upcoming",
+      badge: "Compute Layer",
+      goal: "Launch functional compute network",
       milestones: [
-        { text: "DEX listing (PancakeSwap)", done: false },
-        { text: "CoinMarketCap & CoinGecko listing", done: false },
-        { text: "First IoT device integration", done: false },
-        { text: "Community governance launch", done: false },
-        { text: "10,000 holder milestone", done: false },
-        { text: "Strategic partnerships", done: false },
+        { text: "Proof-of-Compute Protocol Launch", done: false },
+        { text: "Node Network Deployment", done: false },
+        { text: "Provider Onboarding", done: false },
+        { text: "Compute Marketplace Beta", done: false },
+        { text: "API Development", done: false },
+        { text: "Smart Contract Integration", done: false },
       ],
     },
     {
-      quarter: "Q4 2025",
+      phase: "3️⃣",
       title: "Expansion",
-      icon: Network,
-      status: "upcoming",
-      milestones: [
-        { text: "CEX listings", done: false },
-        { text: "IoT device marketplace beta", done: false },
-        { text: "Energy credit trading platform", done: false },
-        { text: "Mobile app launch", done: false },
-        { text: "Cross-chain bridge development", done: false },
-        { text: "Global marketing campaign", done: false },
-      ],
-    },
-    {
-      quarter: "Q1 2026",
-      title: "Ecosystem",
+      timeline: "2028+",
       icon: Globe,
       status: "future",
+      badge: "Expansion",
+      goal: "Become leading decentralized compute protocol",
       milestones: [
-        { text: "Full IoT marketplace launch", done: false },
-        { text: "Renewable energy marketplace", done: false },
-        { text: "DAO implementation", done: false },
-        { text: "Hardware wallet integration", done: false },
-        { text: "Enterprise partnerships", done: false },
-        { text: "100,000 holder milestone", done: false },
-      ],
-    },
-    {
-      quarter: "Q2 2026+",
-      title: "Revolution",
-      icon: Star,
-      status: "future",
-      milestones: [
-        { text: "Global IoT network launch", done: false },
-        { text: "Major exchange listings", done: false },
-        { text: "Real-world energy grid integration", done: false },
-        { text: "Mainstream adoption push", done: false },
-        { text: "Carbon credit marketplace", done: false },
-        { text: "Becoming industry standard", done: false },
+        { text: "Strategic Partnerships", done: false },
+        { text: "Enterprise Integration", done: false },
+        { text: "Marketplace Expansion", done: false },
+        { text: "Cross-chain Bridges", done: false },
+        { text: "Mainnet Launch", done: false },
+        { text: "Global Adoption", done: false },
       ],
     },
   ];
 
   const getStatusColor = (status: string) => {
     switch (status) {
-      case "completed":
-        return "secondary";
       case "in-progress":
-        return "accent";
+        return "text-[#00FFB2]";
       case "upcoming":
-        return "primary";
+        return "text-[#00FFB2]";
+      case "future":
+        return "text-[#1EE6A8]";
       default:
-        return "premium";
+        return "text-[#EAFDF7]";
     }
   };
 
   const getStatusIcon = (status: string) => {
     switch (status) {
-      case "completed":
-        return CheckCircle2;
       case "in-progress":
         return Clock;
-      default:
+      case "upcoming":
         return Circle;
+      case "future":
+        return Circle;
+      default:
+        return CheckCircle2;
     }
   };
 
   const getStatusLabel = (status: string) => {
     switch (status) {
-      case "completed":
-        return "COMPLETED";
       case "in-progress":
         return "IN PROGRESS";
       case "upcoming":
         return "UPCOMING";
-      default:
+      case "future":
         return "FUTURE";
+      default:
+        return "COMPLETED";
     }
   };
 
   return (
-    <section id="roadmap" className="py-24 relative overflow-hidden">
+    <section id="roadmap" className="py-24 relative overflow-hidden bg-black">
       {/* Background */}
-      <div className="absolute inset-0 bg-circuit opacity-20"></div>
+      <div className="absolute inset-0 bg-circuit opacity-10"></div>
+      <div className="absolute inset-0 dag-pattern"></div>
+
+      {/* Animated roadmap path */}
+      <div className="absolute inset-0 overflow-hidden">
+        <div className="absolute top-1/4 left-1/4 w-4 h-4 bg-[#00FFB2] rounded-full animate-network-pulse opacity-40"></div>
+        <div className="absolute top-1/2 right-1/3 w-3 h-3 bg-[#1EE6A8] rounded-full animate-network-pulse opacity-30" style={{ animationDelay: '0.5s' }}></div>
+        <div className="absolute bottom-1/3 left-1/3 w-5 h-5 bg-[#00FFB2] rounded-full animate-network-pulse opacity-35" style={{ animationDelay: '1s' }}></div>
+        
+        {/* Turquoise energy flowing along timeline */}
+        <div className="absolute top-1/2 left-1/4 w-32 h-px bg-gradient-to-r from-transparent via-[#00FFB2] to-transparent opacity-20 animate-dag-flow"></div>
+        <div className="absolute top-1/2 right-1/4 w-32 h-px bg-gradient-to-r from-transparent via-[#1EE6A8] to-transparent opacity-20 animate-dag-flow" style={{ animationDelay: '1.5s' }}></div>
+      </div>
 
       <div className="container mx-auto px-4 relative z-10">
         {/* Header */}
@@ -136,12 +117,19 @@ const Roadmap = () => {
           <h2 className="text-4xl md:text-6xl font-bold mb-4">
             <span className="text-gradient">Roadmap</span>
           </h2>
-          <p className="text-xl text-muted-foreground">Building Tomorrow, Today</p>
+          <p className="text-xl text-[#EAFDF7] opacity-70">The Journey Ahead</p>
         </div>
 
         {/* Timeline */}
         <div className="max-w-6xl mx-auto">
-          <div className="space-y-8">
+          {/* Horizontal Timeline Line */}
+          <div className="hidden lg:block mb-16">
+            <div className="relative h-1 bg-gradient-to-r from-[#00FFB2] via-[#1EE6A8] to-[#00FFB2] rounded-full opacity-30">
+              <div className="absolute inset-0 bg-gradient-to-r from-[#00FFB2] via-[#1EE6A8] to-[#00FFB2] rounded-full animate-pulse-glow"></div>
+            </div>
+          </div>
+
+          <div className="space-y-12">
             {phases.map((phase, index) => {
               const StatusIcon = getStatusIcon(phase.status);
               const PhaseIcon = phase.icon;
@@ -151,63 +139,90 @@ const Roadmap = () => {
                 <div
                   key={index}
                   className="relative animate-fade-in-up"
-                  style={{ animationDelay: `${index * 0.1}s` }}
+                  style={{ animationDelay: `${index * 0.2}s` }}
                 >
-                  {/* Timeline Line */}
-                  {index < phases.length - 1 && (
-                    <div className="absolute left-6 top-16 w-0.5 h-full bg-gradient-to-b from-primary to-secondary opacity-30 hidden md:block"></div>
-                  )}
-
-                  <div className="glass-card p-6 md:p-8 rounded-2xl hover:scale-[1.02] transition-all duration-300">
-                    <div className="flex flex-col md:flex-row gap-6">
-                      {/* Icon Section */}
-                      <div className="flex md:flex-col items-center md:items-start gap-4">
-                        <div className={`w-12 h-12 bg-gradient-to-br from-${statusColor} to-${statusColor}/50 rounded-xl flex items-center justify-center flex-shrink-0`}>
-                          <PhaseIcon className="w-6 h-6 text-background" />
+                  {/* Phase Card */}
+                  <div className="glass-card p-8 rounded-2xl hover:scale-105 transition-all duration-500 group">
+                    {/* Phase Header */}
+                    <div className="flex items-center justify-between mb-8">
+                      <div className="flex items-center gap-4">
+                        <div className="text-4xl font-bold text-gradient">{phase.phase}</div>
+                        <div>
+                          <div className="text-sm text-[#EAFDF7] opacity-70 mb-1">{phase.timeline}</div>
+                          <h3 className="text-3xl font-bold text-[#EAFDF7]">{phase.title}</h3>
                         </div>
-                        <div className={`hidden md:flex items-center gap-2 text-${statusColor} text-sm font-bold`}>
+                      </div>
+                      
+                      <div className="flex items-center gap-3">
+                        <div className={`w-16 h-16 bg-gradient-to-br from-[#00FFB2] to-[#1EE6A8] rounded-2xl flex items-center justify-center kaspa-glow`}>
+                          <PhaseIcon className="w-8 h-8 text-black" />
+                        </div>
+                        <div className={`flex items-center gap-2 ${statusColor} text-sm font-bold`}>
                           <StatusIcon size={16} />
                           <span>{getStatusLabel(phase.status)}</span>
                         </div>
                       </div>
-
-                      {/* Content */}
-                      <div className="flex-1">
-                        <div className="flex items-start justify-between mb-4">
-                          <div>
-                            <div className="text-sm text-muted-foreground mb-1">{phase.quarter}</div>
-                            <h3 className="text-2xl md:text-3xl font-bold text-foreground">{phase.title}</h3>
-                          </div>
-                          <div className={`md:hidden flex items-center gap-2 text-${statusColor} text-xs font-bold`}>
-                            <StatusIcon size={14} />
-                            <span>{getStatusLabel(phase.status)}</span>
-                          </div>
-                        </div>
-
-                        {/* Milestones Grid */}
-                        <div className="grid sm:grid-cols-2 gap-3">
-                          {phase.milestones.map((milestone, mIndex) => (
-                            <div
-                              key={mIndex}
-                              className="flex items-center gap-2 text-sm"
-                            >
-                              {milestone.done ? (
-                                <CheckCircle2 className="w-4 h-4 text-secondary flex-shrink-0" />
-                              ) : (
-                                <Circle className="w-4 h-4 text-muted-foreground flex-shrink-0" />
-                              )}
-                              <span className={milestone.done ? "text-foreground" : "text-muted-foreground"}>
-                                {milestone.text}
-                              </span>
-                            </div>
-                          ))}
-                        </div>
-                      </div>
                     </div>
+
+                    {/* Badge */}
+                    <div className="inline-block bg-gradient-to-r from-[#00FFB2] to-[#1EE6A8] text-black text-sm font-bold px-4 py-2 rounded-full mb-6">
+                      {phase.badge}
+                    </div>
+
+                    {/* Goal */}
+                    <div className="text-lg text-[#EAFDF7] opacity-70 mb-8">
+                      Goal: {phase.goal}
+                    </div>
+
+                    {/* Milestones */}
+                    <div className="grid md:grid-cols-2 gap-4">
+                      {phase.milestones.map((milestone, mIndex) => (
+                        <div
+                          key={mIndex}
+                          className="flex items-center gap-3 text-sm"
+                        >
+                          {milestone.done ? (
+                            <CheckCircle2 className="w-5 h-5 text-[#00FFB2] flex-shrink-0" />
+                          ) : milestone.inProgress ? (
+                            <Clock className="w-5 h-5 text-[#1EE6A8] flex-shrink-0 animate-network-pulse" />
+                          ) : (
+                            <Circle className="w-5 h-5 text-[#EAFDF7] opacity-30 flex-shrink-0" />
+                          )}
+                          <span className={milestone.done ? "text-[#EAFDF7]" : milestone.inProgress ? "text-[#1EE6A8]" : "text-[#EAFDF7] opacity-50"}>
+                            {milestone.text}
+                          </span>
+                        </div>
+                      ))}
+                    </div>
+
+                    {/* Animated border pulse */}
+                    <div className="absolute inset-0 rounded-2xl border border-[#00FFB2] opacity-0 group-hover:opacity-30 transition-opacity duration-500 animate-pulse-glow"></div>
                   </div>
+
+                  {/* Connection Line */}
+                  {index < phases.length - 1 && (
+                    <div className="hidden lg:block absolute left-1/2 top-full w-px h-12 bg-gradient-to-b from-[#00FFB2] to-transparent opacity-30 transform -translate-x-1/2"></div>
+                  )}
                 </div>
               );
             })}
+          </div>
+        </div>
+
+        {/* Visual Enhancement */}
+        <div className="mt-20 text-center">
+          <div className="inline-block glass-card p-8 rounded-2xl">
+            <div className="text-lg text-[#EAFDF7] opacity-70 mb-4">
+              Milestone markers pulse as you scroll
+            </div>
+            <div className="flex justify-center space-x-4">
+              {/* Animated milestone markers */}
+              <div className="flex items-center space-x-2">
+                <div className="w-3 h-3 bg-[#00FFB2] rounded-full animate-network-pulse"></div>
+                <div className="w-3 h-3 bg-[#1EE6A8] rounded-full animate-network-pulse" style={{ animationDelay: '0.5s' }}></div>
+                <div className="w-3 h-3 bg-[#00FFB2] rounded-full animate-network-pulse" style={{ animationDelay: '1s' }}></div>
+              </div>
+            </div>
           </div>
         </div>
       </div>

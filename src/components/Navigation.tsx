@@ -1,16 +1,32 @@
 import { useState, useEffect } from "react";
 import { Menu, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import fluxLogo from "@/assets/flux-logo.png";
 
 const Navigation = () => {
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+  const [activeSection, setActiveSection] = useState("home");
 
   useEffect(() => {
     const handleScroll = () => {
       setIsScrolled(window.scrollY > 50);
+      
+      // Update active section based on scroll position
+      const sections = ["home", "vision", "compute-economy", "tokenomics", "roadmap", "community", "contact"];
+      const scrollPosition = window.scrollY + 100;
+      
+      for (const section of sections) {
+        const element = document.getElementById(section);
+        if (element) {
+          const { offsetTop, offsetHeight } = element;
+          if (scrollPosition >= offsetTop && scrollPosition < offsetTop + offsetHeight) {
+            setActiveSection(section);
+            break;
+          }
+        }
+      }
     };
+    
     window.addEventListener("scroll", handleScroll);
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
@@ -24,13 +40,13 @@ const Navigation = () => {
   };
 
   const navItems = [
-    { label: "HOME", id: "hero" },
-    { label: "ABOUT", id: "about" },
+    { label: "HOME", id: "home" },
+    { label: "VISION", id: "vision" },
+    { label: "COMPUTE ECONOMY", id: "compute-economy" },
     { label: "TOKENOMICS", id: "tokenomics" },
     { label: "ROADMAP", id: "roadmap" },
-    { label: "TECHNOLOGY", id: "technology" },
-    { label: "WHITEPAPER", id: "whitepaper" },
     { label: "COMMUNITY", id: "community" },
+    { label: "CONTACT", id: "contact" },
   ];
 
   return (
@@ -43,12 +59,12 @@ const Navigation = () => {
         <div className="flex items-center justify-between">
           {/* Logo */}
           <div className="flex items-center gap-3">
-            <img
-              src={fluxLogo}
-              alt="FLUX Token"
-              className="h-10 w-10 animate-pulse-glow"
+            <img 
+              src="/logo.png" 
+              alt="KASCompute Logo" 
+              className="h-16 w-16 object-contain"
             />
-            <span className="text-2xl font-bold text-gradient">FLUX</span>
+            <span className="text-2xl font-bold text-gradient">KASCompute</span>
           </div>
 
           {/* Desktop Navigation */}
@@ -57,24 +73,30 @@ const Navigation = () => {
               <button
                 key={item.id}
                 onClick={() => scrollToSection(item.id)}
-                className="text-sm font-medium text-muted-foreground hover:text-primary transition-colors relative group"
+                className={`text-sm font-medium transition-colors relative group ${
+                  activeSection === item.id 
+                    ? "text-[#00FFB2]" 
+                    : "text-[#EAFDF7] hover:text-[#00FFB2]"
+                }`}
               >
                 {item.label}
-                <span className="absolute bottom-0 left-0 w-0 h-0.5 bg-gradient-to-r from-primary to-secondary group-hover:w-full transition-all duration-300"></span>
+                <span className={`absolute bottom-0 left-0 h-0.5 bg-gradient-to-r from-[#00FFB2] to-[#1EE6A8] transition-all duration-300 ${
+                  activeSection === item.id ? "w-full" : "w-0 group-hover:w-full"
+                }`}></span>
               </button>
             ))}
           </div>
 
           {/* CTA Button */}
           <div className="hidden lg:block">
-            <Button className="bg-gradient-to-r from-primary to-secondary text-background font-bold hover:shadow-lg hover:shadow-primary/50 transition-all">
-              Buy FLUX
+            <Button className="bg-gradient-to-r from-[#00FFB2] to-[#1EE6A8] text-black font-medium hover:shadow-lg hover:shadow-[#00FFB2]/50 transition-all kaspa-glow">
+              Read Whitepaper
             </Button>
           </div>
 
           {/* Mobile Menu Button */}
           <button
-            className="lg:hidden text-foreground"
+            className="lg:hidden text-[#EAFDF7] hover:text-[#00FFB2] transition-colors"
             onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
           >
             {isMobileMenuOpen ? <X size={28} /> : <Menu size={28} />}
@@ -88,13 +110,17 @@ const Navigation = () => {
               <button
                 key={item.id}
                 onClick={() => scrollToSection(item.id)}
-                className="block w-full text-left text-sm font-medium text-muted-foreground hover:text-primary transition-colors py-2"
+                className={`block w-full text-left text-sm font-medium transition-colors py-2 ${
+                  activeSection === item.id 
+                    ? "text-[#00FFB2]" 
+                    : "text-[#EAFDF7] hover:text-[#00FFB2]"
+                }`}
               >
                 {item.label}
               </button>
             ))}
-            <Button className="w-full bg-gradient-to-r from-primary to-secondary text-background font-bold">
-              Buy FLUX
+            <Button className="w-full bg-gradient-to-r from-[#00FFB2] to-[#1EE6A8] text-black font-medium kaspa-glow">
+              Read Whitepaper
             </Button>
           </div>
         )}
